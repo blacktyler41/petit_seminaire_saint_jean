@@ -65,7 +65,13 @@
   .thumb{width:100%;height:250px;object-fit:cover;display:block;transition:transform .25s}
   .card:hover .thumb{transform:scale(1.03)}
   .meta{padding:10px;font-size:0.95rem;color:#444}
-
+  /* Center the book inside the gallery grid */
+.scene {
+    grid-column: 1 / -1;   /* span all columns */
+    justify-self: center;  /* center horizontally */
+    margin: 0 auto;
+}
+  
   /* Modal (lightbox) */
   .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.8);z-index:1000;padding:16px}
   .modal.open{display:flex}
@@ -238,6 +244,516 @@ footer .row > div {
 html, body {
   overflow-x: hidden;
 }
+/* =========================
+   1. GENERAL SETTINGS
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+/* =========================
+   2. 3D SCENE
+========================= */
+
+.scene {
+    perspective: 1500px;
+}
+
+.book {
+    position: relative;
+    width: 300px;
+    height: 420px;
+
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
+
+/* Move book when opened */
+
+.book.open {
+    transform: translateX(150px);
+}
+
+/* Fixed book spine */
+
+.book::before {
+    content: "PETIT SÉMINAIRE SAINT-JEAN NKUMBA";
+
+    position: absolute;
+    top: 0;
+    left: -14px;
+
+    width: 14px;
+    height: 100%;
+
+    background: linear-gradient(
+        to right,
+        #00246d,
+        #0755d5,
+        #002c83
+    );
+
+    transform: rotateY(-90deg);
+    transform-origin: right center;
+
+    color: white;
+    font-size: 8px;
+    writing-mode: vertical-rl;
+    text-align: center;
+    padding: 12px 2px;
+
+    box-shadow: inset -2px 0 5px #001b58;
+}
+
+/* =========================
+   3. BOOK PAGES
+========================= */
+
+.page {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    transform-origin: left center;
+    transform-style: preserve-3d;
+
+    transition: transform 0.8s cubic-bezier(
+        0.645, 0.045, 0.355, 1
+    );
+
+    cursor: pointer;
+}
+
+.page.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* Front and back of pages */
+
+.front,
+.back {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 30px;
+
+    backface-visibility: hidden;
+
+    background: white;
+
+    border-radius: 4px 12px 12px 4px;
+
+    box-shadow:
+        inset 3px 0 10px rgba(0,0,0,0.1),
+        0 5px 15px rgba(0,0,0,0.15);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Back face */
+
+.back {
+    transform: rotateY(180deg);
+
+    border-radius: 12px 4px 4px 12px;
+
+    box-shadow:
+        inset -3px 0 10px rgba(0,0,0,0.1),
+        0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   4. FRONT COVER DESIGN
+========================= */
+
+.cover-design {
+    padding: 0 !important;
+
+    background: linear-gradient(
+        135deg,
+        #2b78ff,
+        #3b52ff,
+        #0054db
+    );
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    text-align: center;
+
+    color: white;
+
+    border: 2px solid #002c89;
+}
+
+/* Yellow top curve */
+
+.curve-top-yellow {
+    position: absolute;
+
+    top: -80px;
+    left: -70px;
+
+    width: 470px;
+    height: 140px;
+
+    background: conic-gradient(from 120deg, var(--brand), white, var(--brand-dark)); /* the same colourful background as your home page bar */
+   
+
+    border-radius: 50%;
+
+    transform: rotate(-18deg);
+}
+
+/* White top curve */
+
+.curve-top-white {
+    position: absolute;
+
+    top: -60px;
+    left: -40px;
+
+    width: 470px;
+    height: 140px;
+
+    border-bottom: 12px solid white;
+
+    border-radius: 50%;
+
+    transform: rotate(-18deg);
+}
+
+/* Yellow bottom curve */
+
+.curve-bottom-yellow {
+    position: absolute;
+
+    bottom: -100px;
+    right: -100px;
+
+    width: 420px;
+    height: 150px;
+
+    background: conic-gradient(from 120deg, var(--brand), white, var(--brand-dark)); /* the same colourful background as your home page bar */
+   
+    border-radius: 50%;
+
+    transform: rotate(-20deg);
+}
+
+/* White bottom curve */
+
+.curve-bottom-white {
+    position: absolute;
+
+    bottom: -115px;
+    right: -100px;
+
+    width: 420px;
+    height: 150px;
+
+    border-top: 12px solid white;
+
+    border-radius: 50%;
+
+    transform: rotate(-20deg);
+}
+
+/* School emblem */
+
+.crest-logo {
+    position: relative;
+    z-index: 2;
+
+    width: 125px;
+    height: 125px;
+
+    object-fit: contain;
+
+    margin-top: 35px;
+
+    border-radius: 12px;
+}
+
+/* School name */
+
+.school-title {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 28px;
+
+    text-shadow: 2px 3px 5px #001d63;
+}
+
+.school-title h1 {
+    font-size: 24px;
+    font-weight: normal;
+}
+
+.school-title h2 {
+    font-size: 25px;
+    margin-top: 5px;
+}
+
+/* Cover divider */
+
+.cover-divider {
+    position: relative;
+    z-index: 2;
+
+    width: 80%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.cover-divider span {
+    flex: 1;
+    height: 2px;
+    background: white;
+}
+
+.cover-divider b {
+    font-size: 24px;
+}
+
+/* Motto */
+
+.motto {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 12px;
+
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   5. INSIDE PAGES
+========================= */
+
+.page-content {
+    color: #222;
+    gap: 15px;
+}
+
+.page-content h2 {
+    color: #0043b8;
+    font-size: 25px;
+    border-bottom: 3px solid #ffdc00;
+    padding-bottom: 10px;
+}
+
+.page-content h3 {
+    color: #0043b8;
+}
+
+.page-content p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.photo {
+    width: 100%;
+    max-height: 2100px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Back cover */
+
+.back-cover {
+    background: linear-gradient(
+        145deg,
+        #075be9,
+        #0036a5
+    );
+
+    color: white;
+
+    text-align: center;
+    align-items: center;
+}
+
+.back-cover h2 {
+    font-size: 25px;
+}
+
+/* =========================
+   6. PHOTO PAGES
+   Picture fills the page; a
+   small strip at the bottom
+   holds a two-line title.
+========================= */
+
+.page-content.photo-page {
+    padding: 12px;
+    gap: 8px;
+    justify-content: flex-start;
+}
+
+/* Area that takes all the space
+   left above the title strip */
+
+.photo-frame {
+    position: relative;
+
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+    background: #f3f3f8;
+}
+
+.photo-frame img {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    max-height: none;
+
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Two-line title strip */
+
+.photo-page .photo-title {
+    flex: 0 0 auto;
+
+    width: 100%;
+    height: 40px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    color: #0043b8;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 20px;
+    text-align: center;
+}
+
+/* =========================
+   7. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 600px) {
+
+    .book {
+        width: 260px;
+        height: 370px;
+    }
+
+    .book.open {
+        transform: translateX(90px);
+    }
+
+    .school-title h1 {
+        font-size: 21px;
+    }
+
+    .school-title h2 {
+        font-size: 22px;
+    }
+
+    .crest-logo {
+        width: 105px;
+        height: 105px;
+    }
+
+}
+
+/* ===== Photo pages: centre each photo and its caption ===== */
+.page-content.photo-page {
+    justify-content: center;
+    align-items: center;
+}
+
+.page-content.photo-page .card {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.page-content.photo-page .thumb {
+    height: 230px;
+    object-fit: contain;      /* whole photo visible, centred in its box */
+    background: #f4f8ff;
+}
+
+.page-content.photo-page .photo-title {
+    width: 100%;
+    text-align: center;
+}
+
+/* ===== Lightbox: centred image, arrows always on top ===== */
+.modal {
+    z-index: 1100;            /* above the sticky navbar */
+}
+
+.modal .viewer img {
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.modal .btn.nav {
+    z-index: 1101;
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.25);
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* ===== Phones: fit a two-page spread on screen ===== */
+@media (max-width: 600px) {
+    .scene {
+        zoom: 0.72;                     /* the whole book shrinks to fit */
+    }
+
+    .book.open {
+        transform: translateX(130px);   /* centres the open spread */
+    }
+
+    .page-content.photo-page .thumb {
+        height: 190px;
+    }
+}
+
     </style>
 </head>
 <body>
@@ -289,76 +805,342 @@ html, body {
     </div>
  
 
-    <header>
-      <div class="brand"><h1> Our School Gallery</h1></div>
-      
-    </header>
+    <br><br>
 
     <main>
       
 
       <section class="grid" id="gallery" aria-label="Photo gallery">
         <!-- Replace src with other images -->
-        <a class="card" href="#" data-index="0" data-caption="Beautiful view of our school grounds">
-          <img class="thumb" loading="lazy" src="Assets/ecce%20mater%20tua.jpg" alt="Campus view">
-          <div class="meta">Ecce Mater Tua</div>
-        </a>
 
-        <a class="card" href="#" data-index="1" data-caption="Saint John, our patron Saint">
-          <img class="thumb" loading="lazy" src="Assets/saint_john.jpeg" alt="Saint John">
-          <div class="meta">Saint John</div>
-        </a>
+       <div class="scene">
 
-        <a class="card" href="#" data-index="2" data-caption="Students in class">
-          <img class="thumb" loading="lazy" src="Assets/idem_destino.jpg" alt="Students">
-          <div class="meta">Students</div>
-        </a>
+    <div class="book" id="book">
 
-        <a class="card" href="#" data-index="2" data-caption="Entrance view">
-          <img class="thumb" loading="lazy" src="Assets/gate_view.JPG" alt="Entrance">
-          <div class="meta">Entrance</div>
-        </a>
+        <!-- SHEET 1: FRONT COVER / INSIDE COVER -->
 
-        <a class="card" href="#" data-index="2" data-caption="Chapel outside">
-          <img class="thumb" loading="lazy" src="Assets/Chapel.JPG" alt="Chapel outside">
-          <div class="meta">Chapel outside</div>
-        </a>
+        <div class="page" id="page1" style="z-index: 11;">
 
-        <a class="card" href="#" data-index="2" data-caption="Chape inside">
-          <img class="thumb" loading="lazy" src="Assets/chapel inside.jpg">
-          <div class="meta">Chapel inside</div>
-        </a>
+            <div class="front cover-design">
 
-        <a class="card" href="#" data-index="0" data-caption="Beautiful view of our school grounds">
-          <img class="thumb" loading="lazy" src="Assets/overview.png" alt="Campus view">
+                <div class="curve-top-yellow"></div>
+                <div class="curve-top-white"></div>
+
+                <div class="curve-bottom-yellow"></div>
+                <div class="curve-bottom-white"></div>
+
+                <img
+                    class="crest-logo"
+                    src="Assets/sem logo.png"
+                    alt="Petit Séminaire Saint-Jean Nkumba emblem"
+                >
+
+                <div class="school-title">
+
+                    <h1>Petit Séminaire</h1>
+                    <h2>Saint-Jean Nkumba</h2>
+                    <h3>Our School Gallery</h3>
+
+                </div>
+
+                <div class="cover-divider">
+
+                    
+
+                </div>
+
+                <p class="motto">
+                    Santé-Science-Saintéte
+                </p>
+
+            </div>
+
+            <!-- INSIDE FRONT COVER -->
+
+            <div class="back page-content">
+
+                <h2>Welcome</h2>
+
+                <p>
+                    Welcome to Petit Séminaire Saint-Jean Nkumba.
+                </p>
+
+                <p>
+                   ECCE MATER TUA
+                </p>
+
+            </div>
+
+        </div>
+ 
+        <div class="page" id="page2" style="z-index: 10;">
+
+            <div class="front page-content photo-page">
+
+                <div class="photo-frame">
+                    <img class="photo" src="Assets/gate_view.JPG" alt="Overview of our school grounds">
+                </div>
+
+                <p class="photo-title">Overview of our school grounds</p>
+
+            </div>
+
+            <div class="back page-content photo-page">
+
+                <div class="photo-frame">
+                    <img class="photo" src="Assets/basketball.jpg" alt="Group Laudato Si' performance">
+                </div>
+
+                <p class="photo-title">Group Laudato Si' first performance at the feast of Saint John</p>
+
+            </div>
+
+        </div>
+         <div class="page" id="page3" style="z-index: 9;">
+
+            <div class="front page-content photo-page">
+
+                <div class="photo-frame">
+                    <img class="photo" src="Assets/carnegie (1).JPG" alt="School building">
+                </div>
+
+                <p class="photo-title">Our school building</p>
+
+            </div>
+
+            <div class="back page-content photo-page">
+
+                <div class="photo-frame">
+                    <img class="photo" src="Assets/cup.webp" alt="Group Laudato Si' performance">
+                </div>
+
+                <p class="photo-title">Group Laudato Si' first performance at the feast of Saint John</p>
+
+            </div>
+
+        </div>
+        <div class="page" id="page4" style="z-index: 8;">
+
+            <div class="front page-content photo-page">
+
+               
+               <a class="card" href="#" data-index="0" data-caption="Beautiful view of our school grounds">
+          <img class="thumb" loading="lazy" src="Assets/ines.jpg" alt="Campus view">
           <div class="meta">seminary over view</div>
         </a>
 
-        <a class="card" href="#" data-index="1" data-caption="computer lab">
-          <img class="thumb" loading="lazy" src="Assets/hp.jpg" alt="computer lab">
-          <div class="meta">Our Computer Lab</div>
-        </a>
 
-        <a class="card" href="#" data-index="2" data-caption="computer lab ">
+                <p class="photo-title">Our school building</p>
+
+            </div>
+
+            <div class="back page-content photo-page">
+               
+                 <a class="card" href="#" data-index="2" data-caption="Main Hall">
+          <img class="thumb" loading="lazy" src="Assets/Salle.JPG" alt="Main Hall">
+          <div class="meta">Main Hall</div>
+        </a>
+               
+               
+
+
+                <p class="photo-title">Group Laudato Si' first performance at the feast of Saint John</p>
+
+            </div>
+
+        </div>
+
+         <div class="page" id="page5" style="z-index: 7;">
+
+            <div class="front page-content photo-page">
+
+              <a class="card" href="#" data-index="2" data-caption="Our Playgrounds">
+                <img class="thumb" loading="lazy" src="Assets/basketball.jpg" alt="Playgrounds">
+                <div class="meta">Our Playgrounds</div>
+              </a>
+
+                <p class="photo-title">Our school building</p>
+
+            </div>
+
+            <div class="back page-content photo-page">
+
+                 <a class="card" href="#" data-index="2" data-caption="computer lab ">
           <img class="thumb" loading="lazy" src="Assets/chrome.jpg" alt="computer lab">
           <div class="meta">Our Computer Lab</div>
         </a>
 
-        <a class="card" href="#" data-index="2" data-caption="Dormitory">
-          <img class="thumb" loading="lazy" src="Assets/dormitory.png" alt="Dormitory">
-          <div class="meta">Dormitory</div>
+                <p class="photo-title">Group Laudato Si' first performance at the feast of Saint John</p>
+
+            </div>
+
+        </div>
+
+        <div class="page" id="page6" style="z-index: 6;">
+
+            <div class="front page-content photo-page">
+
+               <a class="card" href="#" data-index="1" data-caption="computer lab">
+          <img class="thumb" loading="lazy" src="Assets/dean.jpg" alt="computer lab">
+          
         </a>
 
-        <a class="card" href="#" data-index="2" data-caption="Main Hall">
-          <img class="thumb" loading="lazy" src="Assets/Salle.JPG" alt="Main Hall">
-          <div class="meta">Main Hall</div>
+                <p class="photo-title">Our Computer Lab</p>
+
+            </div>
+
+            <div class="back page-content photo-page">
+
+                <div class="photo-frame">
+                    <img class="photo" src="Assets/laudato.jpg" alt="Group Laudato Si' performance">
+                </div>
+
+                <p class="photo-title">Group Laudato Si' first performance at the feast of Saint John</p>
+
+            </div>
+
+        </div>
+
+        <!-- SHEET 2 -->
+
+        <div class="page" id="page7" style="z-index: 5;">
+
+            <div class="front page-content photo-page">
+
+               <a class="card" href="#" data-index="1" data-caption="computer lab">
+          <img class="thumb" loading="lazy" src="Assets/ycs.JPG" alt="computer lab">
+          <div class="meta">Our Ecce Mater Tua</div>
         </a>
 
-        <a class="card" href="#" data-index="2" data-caption="Our Playgrounds">
-          <img class="thumb" loading="lazy" src="Assets/basketball.jpg" alt="Playgrounds">
-<div class="meta">Our Playgrounds</div>
+                <p class="photo-title">Our school building</p>
+
+            </div>
+
+            <div class="back page-content photo-page">
+
+               <a class="card" href="#" data-index="0" data-caption="Beautiful view of our school grounds">
+          <img class="thumb" loading="lazy" src="Assets/overview.png" alt="Campus view">
+          <div class="meta">seminary over view</div>
         </a>
-        <!-- Add more cards as needed -->
+
+                <p class="photo-title">Group Laudato Si' first performance at the feast of Saint John</p>
+
+            </div>
+
+        </div>
+
+        <!-- SHEET 3 -->
+
+        <div class="page" id="page8" style="z-index: 4;">
+
+            <div class="front page-content photo-page">
+
+               <a class="card" href="#" data-index="2" data-caption="Chape inside">
+          <img class="thumb" loading="lazy" src="Assets/chapel inside.jpg">
+          <div class="meta">Chapel inside</div>
+        </a>
+
+                <p class="photo-title">Our school logo</p>
+
+            </div>
+
+            <div class="back page-content">
+
+                <a class="card" href="#" data-index="2" data-caption="Chapel outside">
+          <img class="thumb" loading="lazy" src="Assets/Chapel.JPG" alt="Chapel outside">
+          <div class="meta">Chapel outside</div>
+        </a>
+
+            </div>
+
+        </div>
+
+        <!-- SHEET 4 -->
+
+        <div class="page" id="page9" style="z-index: 3;">
+
+            <div class="front page-content photo-page">
+
+                <a class="card" href="#" data-index="2" data-caption="Entrance view">
+          <img class="thumb" loading="lazy" src="Assets/gate_view.JPG" alt="Entrance">
+          <div class="meta">Entrance</div>
+        </a>
+
+                <p class="photo-title">School volleyball</p>
+
+            </div>
+            
+            <div class="back page-content photo-page">
+               <a class="card" href="#" data-index="2" data-caption="Students in class">
+          <img class="thumb" loading="lazy" src="Assets/idem_destino.jpg" alt="Students">
+          <div class="meta">Students</div>
+        </a>
+               
+            </div>
+
+        </div>
+
+        <!-- SHEET 5 -->
+
+        <div class="page" id="page10" style="z-index: 2;">
+
+            <div class="front page-content photo-page">
+
+                 <a class="card" href="#" data-index="1" data-caption="Saint John, our patron Saint">
+          <img class="thumb" loading="lazy" src="Assets/saint_john.jpeg" alt="Saint John">
+          
+        </a>
+
+                <p class="photo-title">Saint John</p>
+
+            </div>
+
+            <div class="back page-content photo-page">
+
+                
+                    <a class="card" href="#" data-index="0" data-caption="Beautiful view of our school grounds">
+          <img class="thumb" loading="lazy" src="Assets/ecce mater tua.jpg" alt="Campus view">
+          <div class="meta">Ecce Mater Tua</div>
+        </a>
+               
+
+                
+            </div>
+
+        </div>
+
+        <!-- SHEET 6: BACK COVER -->
+
+        <div class="page" id="page11" style="z-index: 1;">
+
+            <div class="front page-content">
+
+                <h2>The End</h2>
+
+                <p>
+                    Thank you for reading!
+                </p>
+
+            </div>
+
+            <div class="back back-cover">
+
+                <h2>Petit Séminaire</h2>
+
+                <h3>Saint-Jean Nkumba</h3>
+
+                <p class="motto">
+                    Santé-Science-Saintéte
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
       </section>
     </main>
   </div>
@@ -542,6 +1324,73 @@ window.gtranslateSettings = {
   flag_style: "3d"
 };
 </script>
+<script>
+
+const book = document.getElementById("book");
+
+const pages = document.querySelectorAll(".page");
+
+const totalPages = pages.length;
+
+let isAnimating = false;
+
+pages.forEach((page, index) => {
+
+    page.addEventListener("click", () => {
+
+        if (isAnimating) return;
+
+        isAnimating = true;
+
+        const isFlipped = page.classList.contains("flipped");
+
+        if (!isFlipped) {
+
+            // Flip forward
+
+            page.classList.add("flipped");
+
+            setTimeout(() => {
+
+                page.style.zIndex = index + 1;
+
+                finishAnimation();
+
+            }, 800);
+
+        } else {
+
+            // Flip backward
+
+            page.classList.remove("flipped");
+
+            setTimeout(() => {
+
+                page.style.zIndex = totalPages - index;
+
+                finishAnimation();
+
+            }, 800);
+
+        }
+
+        function finishAnimation() {
+
+            const anyFlipped =
+                document.querySelectorAll(".page.flipped").length > 0;
+
+            book.classList.toggle("open", anyFlipped);
+
+            isAnimating = false;
+
+        }
+
+    });
+
+});
+
+</script>
+
     <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
 </body>
 </html>
