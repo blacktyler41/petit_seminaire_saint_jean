@@ -753,7 +753,115 @@ html, body {
         height: 190px;
     }
 }
+.cover{
+  text-decoration: none;
+  color: white;
+ }
+  .cover:hover{
+    color: #0a1efb;
+      color:var(--brand-dark); 
+  
+}
+/* Tablets */
+@media screen and (max-width: 768px) {
+    .book {
+        width: min(85vw, 280px);
+    }
 
+    .page-content {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .page-content h2 {
+        font-size: 18px;
+    }
+
+    .page-content p {
+        font-size: 13px;
+    }
+}
+
+
+.controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .controls button {
+      border: 1px solid rgba(232,189,85,.55);
+      border-radius: 999px;
+      padding: 10px 18px;
+      color: #fff;
+      background: rgba(255,255,255,.08);
+      font: 700 .85rem inherit;
+      cursor: pointer;
+      transition: background .2s, transform .2s, opacity .2s;
+    }
+    .controls button:hover:not(:disabled) {
+      background: rgba(232,189,85,.2);
+      transform: translateY(-2px);
+    }
+    .controls button:disabled { opacity: .35; cursor: not-allowed; }
+    .page-status { min-width: 105px; color: #c5d2e4; text-align: center; font-size: .82rem; }
+    .hint { margin: -10px 0 0; color: #9fb0c6; font-size: .78rem; text-align: center; }
+/* Mobile phones */
+@media screen and (max-width: 480px) {
+    .book {
+        width: 85vw;
+    }
+
+    .page-content {
+        padding: 10px;
+        gap: 7px;
+    }
+
+    .page-content h2 {
+        font-size: 15px;
+    }
+
+    .page-content p {
+        font-size: 11px;
+    }
+}
+/* ===== RESPONSIVE BOOK: one block, overrides the older width rules ===== */
+.book {
+    width: 300px;
+    height: 420px;                 /* same proportions at every screen size */
+}
+
+.book.open {
+    transform: translateX(150px);  /* keeps the open spread centred */
+}
+
+/* Shrink the whole book evenly so a two-page spread always fits */
+@media (max-width: 679px) {
+    .scene { zoom: 0.9; }
+}
+
+@media (max-width: 567px) {
+    .scene { zoom: 0.75; }
+}
+
+@media (max-width: 465px) {
+    .scene { zoom: 0.62; }
+}
+
+@media (max-width: 387px) {
+    .scene { zoom: 0.56; }
+}
+
+@media (max-width: 351px) {
+    .scene { zoom: 0.5; }
+}
+
+.more-images {
+  text-align: center;
+  color: var(--brand-dark);
+
+}
     </style>
 </head>
 <body>
@@ -807,71 +915,288 @@ html, body {
 
     <br><br>
 
-     <main>
+    <main>
       
 
       <section class="grid" id="gallery" aria-label="Photo gallery">
         <!-- Replace src with other images -->
-        <a class="card" href="#" data-index="0" data-caption="Beautiful view of our school grounds">
-          <img class="thumb" loading="lazy" src="Assets/ecce%20mater%20tua.jpg" alt="Campus view">
-          <div class="meta">Ecce Mater Tua</div>
+
+       <div class="scene">
+
+    <div class="book" id="book">
+
+        <!-- SHEET 1: FRONT COVER / INSIDE COVER -->
+
+        <div class="page" id="page1" style="z-index: 7;">
+
+            <div class="front cover-design">
+
+                <div class="curve-top-yellow"></div>
+                <div class="curve-top-white"></div>
+
+                <div class="curve-bottom-yellow"></div>
+                <div class="curve-bottom-white"></div>
+
+                <img
+                    class="crest-logo"
+                    src="Assets/sem logo.png"
+                    alt="Petit Séminaire Saint-Jean Nkumba emblem"
+                >
+
+                <div class="school-title">
+
+                    <h1></h1>
+                   
+                    <h3>Petit Séminaire<br> Saint-Jean Nkumba Gallery</h3>
+
+                </div>
+
+                <div class="cover-divider">
+
+                    
+
+                </div>
+
+                <p class="motto">
+                    ECCE-MATER-TUA
+                </p>
+
+            </div>
+
+            <!-- INSIDE FRONT COVER -->
+
+            <div class="back page-content">
+               
+              <div class="photo-frame">
+                    <img class="photo" src="Assets/logoooo.png" alt="School building">
+                </div>
+                
+                <p>
+                    Welcome to Petit Séminaire Saint-Jean Nkumba Gallery.
+                </p>
+
+            </div>
+
+        </div>
+ 
+        <div class="page" id="page2" style="z-index: 6;">
+
+            <div class="front page-content photo-page">
+              <a class="card" href="#" data-index="o" data-caption="Our School Entrance">
+          <img class="thumb" loading="lazy" src="Assets/entrance_gate.JPG" alt="Our School Entrance">
+          
         </a>
 
-        <a class="card" href="#" data-index="1" data-caption="Saint John, our patron Saint">
-          <img class="thumb" loading="lazy" src="Assets/saint_john.jpeg" alt="Saint John">
-          <div class="meta">Saint John</div>
+                <p class="photo-title">Our School Entrance</p>
+               <a class="card" href="#" data-index="1" data-caption="Entrance view">
+          <img class="thumb" loading="lazy" src="Assets/gate_view.JPG" alt="Entrance view">
+          
         </a>
 
-        <a class="card" href="#" data-index="2" data-caption="Students in class">
-          <img class="thumb" loading="lazy" src="Assets/idem_destino.jpg" alt="Students">
-          <div class="meta">Students</div>
+                <p class="photo-title">Entrance view</p>
+
+            </div>
+
+            <div class="back page-content photo-page">
+
+                <a class="card" href="#" data-index="2" data-caption="Ecce Mater Tua">
+          <img class="thumb" loading="lazy" src="Assets/ecce mater tua.jpg" alt="Ecce Mater Tua">
+          
         </a>
 
-        <a class="card" href="#" data-index="2" data-caption="Entrance view">
-          <img class="thumb" loading="lazy" src="Assets/gate_view.JPG" alt="Entrance">
-          <div class="meta">Entrance</div>
+                <p class="photo-title">Our Ecce Mater Tua</p>
+              <a class="card" href="#" data-index="3" data-caption="The Over view of our seminary">
+          <img class="thumb" loading="lazy" src="Assets/overview.png" alt="The Over view of our seminary">
+          
         </a>
 
-        <a class="card" href="#" data-index="2" data-caption="Chapel outside">
-          <img class="thumb" loading="lazy" src="Assets/Chapel.JPG" alt="Chapel outside">
-          <div class="meta">Chapel outside</div>
+                <p class="photo-title">The Over view of our seminary</p>
+
+            </div>
+
+        </div>
+         <div class="page" id="page3" style="z-index: 5;">
+
+            <div class="front page-content photo-page">
+
+                <a class="card" href="#" data-index="0" data-caption="Chapel Inside">
+          <img class="thumb" loading="lazy" src="Assets/chapel inside.jpg" alt="Campus view">
+          
+        </a>
+                <p class="photo-title">Chapel inside</p>
+            <a class="card" href="#" data-index="0" data-caption="Chapel Out side">
+          <img class="thumb" loading="lazy" src="Assets/Chapel.JPG" alt="Chapel Out side">
+          <div class="meta">Chapel Out side</div>
         </a>
 
-        <a class="card" href="#" data-index="2" data-caption="Chape inside">
-          <img class="thumb" loading="lazy" src="Assets/chapel inside.jpg">
-          <div class="meta">Chapel inside</div>
-        </a>
 
-        <a class="card" href="#" data-index="0" data-caption="Beautiful view of our school grounds">
-          <img class="thumb" loading="lazy" src="Assets/overview.png" alt="Campus view">
-          <div class="meta">seminary over view</div>
-        </a>
+                <p class="photo-title">Chapel Out side</p>
 
-        <a class="card" href="#" data-index="1" data-caption="computer lab">
-          <img class="thumb" loading="lazy" src="Assets/hp.jpg" alt="computer lab">
-          <div class="meta">Our Computer Lab</div>
-        </a>
+            </div>
 
-        <a class="card" href="#" data-index="2" data-caption="computer lab ">
-          <img class="thumb" loading="lazy" src="Assets/chrome.jpg" alt="computer lab">
-          <div class="meta">Our Computer Lab</div>
-        </a>
+            <div class="back page-content photo-page">
+             <div class="photo-frame">
+                    <img class="photo" src="Assets/saint_john.jpeg" alt="Saint-John">
+                </div>
+             <p class="photo-title">Our Patron Saint</p>
 
-        <a class="card" href="#" data-index="2" data-caption="Dormitory">
-          <img class="thumb" loading="lazy" src="Assets/dormitory.png" alt="Dormitory">
-          <div class="meta">Dormitory</div>
-        </a>
+            </div>
 
-        <a class="card" href="#" data-index="2" data-caption="Main Hall">
-          <img class="thumb" loading="lazy" src="Assets/Salle.JPG" alt="Main Hall">
-          <div class="meta">Main Hall</div>
-        </a>
+        </div>
+        <div class="page" id="page4" style="z-index: 4;">
 
-        <a class="card" href="#" data-index="2" data-caption="Our Playgrounds">
-          <img class="thumb" loading="lazy" src="Assets/basketball.jpg" alt="Playgrounds">
-<div class="meta">Our Playgrounds</div>
+            <div class="front page-content photo-page">
+             <a class="card" href="#" data-index="2" data-caption="Computers">
+          <img class="thumb" loading="lazy" src="Assets/dell.jpg" alt="Computers">
+          
         </a>
-        <!-- Add more cards as needed -->
+   <p class="photo-title">Our Computer Lab</p>       
+   
+   <a class="card" href="#" data-index="2" data-caption="Computers">
+                <img class="thumb" loading="lazy" src="Assets/hp.jpg" alt="Computers">
+                
+              </a>
+
+                <p class="photo-title">Our Computer Lab</p> 
+
+            </div>
+
+            <div class="back page-content photo-page">
+              <a class="card" href="#" data-index="2" data-caption="Our Main Hall">
+          <img class="thumb" loading="lazy" src="Assets/Salle.JPG" alt="Our Main Hall">
+         
+        </a>
+             <p class="photo-title">Our Main Hall</p>    
+               
+          <a class="card" href="#" data-index="2" data-caption="Laudato-si">
+          <img class="thumb" loading="lazy" src="Assets/laudato.jpg" alt="Laudato-si">
+         
+        </a>
+                <p class="photo-title">Laudato-si</p>
+
+            </div>
+
+        </div>
+
+         <div class="page" id="page5" style="z-index: 3;">
+
+            <div class="front page-content photo-page">
+                         
+           
+               
+          <a class="card" href="#" data-index="2" data-caption="saint-jean celebration">
+          <img class="thumb" loading="lazy" src="Assets/ouverture.jpg" alt="saint-Jean celebration">
+         
+        </a>
+                <p class="photo-title">Saint-Jean Celebration</p>
+          
+               
+          <a class="card" href="#" data-index="2" data-caption="Seminarians">
+          <img class="thumb" loading="lazy" src="Assets/Screenshot 2026-12-10 08.50.29.png" alt="Seminarians">
+         
+        </a>
+                <p class="photo-title">Seminarians</p>
+
+                
+
+            </div>
+
+            <div class="back page-content photo-page">
+           
+               
+          <a class="card" href="#" data-index="2" data-caption="Sport">
+          <img class="thumb" loading="lazy" src="Assets/volley.jpg" alt="Sport">
+         
+        </a>
+                <p class="photo-title">Sport</p>
+
+               
+          <a class="card" href="#" data-index="2" data-caption="Sport">
+          <img class="thumb" loading="lazy" src="Assets/cup.webp" alt="Sport">
+         
+        </a>
+                <p class="photo-title">Sport</p>
+
+                   
+            </div>
+
+        </div>
+
+        <div class="page" id="page6" style="z-index: 2;">
+
+            <div class="front page-content photo-page">
+            
+               
+               
+          <a class="card" href="#" data-index="2" data-caption="Pigrimage">
+          <img class="thumb" loading="lazy" src="Assets/pigrimage.jpg" alt="Pigrimage">
+         
+        </a>
+                <p class="photo-title">Pigrimage</p>
+
+               
+          <a class="card" href="#" data-index="2" data-caption="Trip">
+          <img class="thumb" loading="lazy" src="Assets/trip.jpg" alt="Trip">
+         
+        </a>
+                <p class="photo-title">Trip</p>
+
+              
+
+            </div>
+
+            <div class="back page-content photo-page">
+               
+               
+          <a class="card" href="#" data-index="2" data-caption="Eucharistic celebration">
+          <img class="thumb" loading="lazy" src="Assets/SaveClip.App_698572836_997760329268642_3487361019807377565_n.jpg" alt="Eucharistic celebration">
+         
+        </a>
+                <p class="photo-title">Eucharistic celebration</p>
+
+
+               
+          <a class="card" href="#" data-index="2" data-caption="Eucharistic celebration">
+          <img class="thumb" loading="lazy" src="Assets/SaveClip.App_699968542_997760035935338_8624531148099448170_n.jpg" alt="Eucharistic celebration">
+         
+        </a>
+                <p class="photo-title">Eucharistic celebration</p>
+
+              
+
+            </div>
+
+        </div>
+
+
+        <div class="page" id="page7" style="z-index: 1;">
+
+            <div class="front page-content">
+
+                <h2>The End</h2>
+
+                
+            </div>
+
+            <div class="back back-cover">
+
+                <a class= "cover" 
+                href="index.html"><h2>Petit Séminaire
+                <br>Saint-Jean Nkumba</h2></a>
+
+
+                <p class="motto">
+                    Santé-Science-Saintéte
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
       </section>
     </main>
   </div>
@@ -888,10 +1213,10 @@ html, body {
   </div>
 <!-- More Photos / Albums -->
 <section class="more-photos mt-4">
-  <h2>More Photos & Videos</h2>
+  <h2 class="more-images">More Photos & Videos</h2>
   <ul>
     <!-- links for more Photos -->
-    <li><a class="custom-link" href="https://youtu.be/UWHLRd3nJ3M?list=RDUWHLRd3nJ3M" target="_blank">Hymne du Petit Seminaire st Jean de Nkumba</a></li>
+    
   <li><a class="custom-link" href="https://mega.nz/folder/KjxQjKwb#UL0591wwzEbvQDCF9MRw1A" target="_blank">Visiting sunday on 18th October 2026</a></li>
   
   <li><a class="custom-link" href="https://mega.nz/folder/WjgGXIbK#IAiXBwQIfAfiZLgQvA51nQ">Dean of students election (2026-2027)</a></li>
@@ -900,7 +1225,8 @@ html, body {
   <li><a class="custom-link" href="https://mega.nz/folder/avI03b5R#vJbJtFc210cSlmRRk_Fseg">Visit for S3 and S6 students by  Bishop of Ruhengeri diocese (2025-2026)</a></li>
   <li><a class="custom-link" href="https://mega.nz/folder/e64RySwQ#cCxGhVHA89W_qsF668D3dw">S6 Fareware (2025-2026)</a></li>
   <li><a class="custom-link" href="https://mega.nz/folder/4vo2hYKa#J7IJmW_1BwyQMGks_lYCAg/file/Z74glAZJ" target="_blank">Recollection_at_Remera_Ruhondo s3 students (2025-2026)</a></li>
-  </ul>
+<li><a class="custom-link" href="https://youtu.be/UWHLRd3nJ3M?list=RDUWHLRd3nJ3M" target="_blank">Hymne du Petit Seminaire st Jean de Nkumba</a></li>  
+</ul>
 </section> 
     <!-- Footer -->
 <footer class="bg-dark text-light pt-5 position-relative">
@@ -1033,29 +1359,7 @@ html, body {
     startX = endX = 0;
   });
 })();
-</script>
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- AOS JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init();
-    </script>
-    <!-- GTranslate Script -->
-    <script>
-window.gtranslateSettings = {
-  default_language: "en",
-  detect_browser_language: true,
-  languages: ["en", "fr", "sw", "la", "es", "de"], 
-  // en = English, fr = French, sw = Swahili, la = Latin, es = Spanish, de = German
-  wrapper_selector: ".gtranslate_wrapper",
-  switcher_horizontal_position: "right",
-  switcher_vertical_position: "bottom",
-  float_switcher_open_direction: "top",
-  flag_style: "3d"
-};
-</script>
-<script>
+
 
 const book = document.getElementById("book");
 
@@ -1120,7 +1424,62 @@ pages.forEach((page, index) => {
 
 });
 
+    function nextPage() {
+      if (currentPage < pages.length) {
+        currentPage++;
+        updateBook();
+      }
+    }
+
+    function previousPage() {
+      if (currentPage > 0) {
+        currentPage--;
+        updateBook();
+      }
+    }
+
+    nextButton.addEventListener("click", nextPage);
+    previousButton.addEventListener("click", previousPage);
+
+    pages.forEach((page, index) => {
+      page.addEventListener("click", () => {
+        if (index >= currentPage) {
+          currentPage = index + 1;
+        } else {
+          currentPage = index;
+        }
+        updateBook();
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") nextPage();
+      if (event.key === "ArrowLeft") previousPage();
+    });
+
 </script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    <!-- GTranslate Script -->
+    <script>
+window.gtranslateSettings = {
+  default_language: "en",
+  detect_browser_language: true,
+  languages: ["en", "fr", "sw", "la", "es", "de"], 
+  // en = English, fr = French, sw = Swahili, la = Latin, es = Spanish, de = German
+  wrapper_selector: ".gtranslate_wrapper",
+  switcher_horizontal_position: "right",
+  switcher_vertical_position: "bottom",
+  float_switcher_open_direction: "top",
+  flag_style: "3d"
+};
+</script>
+
 
     <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
 </body>

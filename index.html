@@ -268,6 +268,7 @@ h1, h2, h3, h4, h5, h6,
   color: white;
    background-attachment: fixed;
 }
+
 /* Full-width Daily Word box, edge to edge on every screen */
 #daily-word .daily-box {
   width: 100%;
@@ -898,8 +899,26 @@ footer a:hover { color: #fff; }
     min-height: 600px;
   }
 } 
-/* Jump-to-section: leave room for the sticky navbar */
-section[id] { scroll-margin-top: 90px; }
+/* ---- Christmas hat on the OUR SCHOOL menu item ---- */
+@media (min-width: 768px) {
+  .navbar {
+    padding-top: 0.75rem;
+  }
+}
+.xmas-link {
+  position: relative;
+}
+.xmas-hat {
+  position: absolute;
+  left: 75%;                  /* move left or right to shift the hat */
+  bottom: calc(100% - 17px);  /* brim rests on the top of the text */
+  width: 60px;                /* make bigger or smaller here */
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35));
+  z-index: 2;
+}
 
  </style>
 </head>
@@ -922,8 +941,9 @@ section[id] { scroll-margin-top: 90px; }
       <ul class="navbar-nav ms-auto mb-2 mb-md-0 align-items-md-center">
 
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            OUR SCHOOL</a>
+          <a class="nav-link dropdown-toggle xmas-link" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+  <!-- <img src="Assets/hat.jpeg" alt="" class="xmas-hat" aria-hidden="true"> -->
+  OUR SCHOOL</a>
           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
             <li><a class="dropdown-item" href="#daily-word">Today's Meditation</a></li>
             <li><a class="dropdown-item" href="#about-us">About</a></li>
@@ -953,7 +973,9 @@ section[id] { scroll-margin-top: 90px; }
     </div>
   </div>
 </nav>
-  <div class="motto-bar">Ecce Mater Tua</div>
+ <div class="motto-bar">
+  <!-- <span class="noel-icon">🎄</span> --> Ecce Mater Tua <!--<span class="noel-icon">🎄</span>--->
+</div>
   <!-- Offcanvas mobile menu -->
   <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
     <div class="offcanvas-header">
