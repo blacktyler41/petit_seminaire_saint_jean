@@ -910,14 +910,56 @@ footer a:hover { color: #fff; }
 }
 .xmas-hat {
   position: absolute;
-  left: 75%;                  /* move left or right to shift the hat */
-  bottom: calc(100% - 17px);  /* brim rests on the top of the text */
-  width: 60px;                /* make bigger or smaller here */
+  left: 80%;                  /* move left or right to shift the hat */
+  bottom: calc(85% - 15px);  /* brim rests on the top of the text */
+  width: 40px;                /* make bigger or smaller here */
   height: auto;
   transform: translateX(-50%);
   pointer-events: none;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35));
   z-index: 2;
+}
+
+/* ---- Trees in the top bar: radiating light, repeats forever ---- */
+.noel-icon {
+  position: relative;
+  display: inline-block;
+  font-size: 1.2em;               /* tree size; change or remove */
+  isolation: isolate;             /* keeps the light rings behind the tree */
+  animation: treeGlow 2s ease-in-out infinite;
+}
+
+/* The second tree glows half a cycle later */
+.noel-icon:last-of-type {
+  animation-delay: -1s;
+}
+
+/* Two rings of light that keep spreading outward */
+.noel-icon::before,
+.noel-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 230, 120, .9) 0%, rgba(255, 215, 0, 0) 70%);
+  z-index: -1;
+  pointer-events: none;
+  animation: treeRadiate 2.4s ease-out infinite;
+}
+.noel-icon::after {
+  animation-delay: 1.2s;          /* second ring starts halfway through */
+}
+
+/* A ring grows from the tree and fades out, then starts again */
+@keyframes treeRadiate {
+  0%   { transform: scale(.6); opacity: .9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* The tree itself pulses with a gold light */
+@keyframes treeGlow {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(255, 215, 0, .6)); }
+  50%      { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 1)); }
 }
 
  </style>
@@ -941,9 +983,10 @@ footer a:hover { color: #fff; }
       <ul class="navbar-nav ms-auto mb-2 mb-md-0 align-items-md-center">
 
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle xmas-link" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-  <!-- <img src="Assets/hat.jpeg" alt="" class="xmas-hat" aria-hidden="true"> -->
-  OUR SCHOOL</a>
+        <a class="nav-link dropdown-toggle xmas-link" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+  OUR SCHOOL
+  <img src="Assets/Velvet Plush Santa Hat Embroidered Christmas Xmas Gift _ Color_ Red _ Size_ Os.png" class="xmas-hat" alt="" aria-hidden="true">
+</a>
           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
             <li><a class="dropdown-item" href="#daily-word">Today's Meditation</a></li>
             <li><a class="dropdown-item" href="#about-us">About</a></li>
@@ -965,7 +1008,7 @@ footer a:hover { color: #fff; }
             <li><a class="dropdown-item" href="history.html">HISTORY</a></li>
             <!-- <li><a class="dropdown-item" href="schedule.html">Schedule</a></li> -->
             <li><a class="dropdown-item" href="gallery.html">GALLERY</a></li>
-            
+          <!---  <li><a class="dropdown-item" href="laudato.html">Laudato Si</a></li>--->
           </ul>
         </li>
 
@@ -974,12 +1017,14 @@ footer a:hover { color: #fff; }
   </div>
 </nav>
  <div class="motto-bar">
-  <!-- <span class="noel-icon">🎄</span> --> Ecce Mater Tua <!--<span class="noel-icon">🎄</span>--->
+ <span class="noel-icon">🎄</span> Ecce Mater Tua <span class="noel-icon">🎄</span>
 </div>
   <!-- Offcanvas mobile menu -->
   <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
     <div class="offcanvas-header">
-      <h5 class="offcanvas-title" id="mobileMenuLabel">Menu</h5>
+      <h5 class="offcanvas-title" id="mobileMenuLabel">
+  Menu <img src="Assets/Velvet Plush Santa Hat Embroidered Christmas Xmas Gift _ Color_ Red _ Size_ Os.png" alt="" aria-hidden="true" style="height:28px; vertical-align:middle;">
+</h5>
       <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body">
@@ -994,6 +1039,7 @@ footer a:hover { color: #fff; }
   <li class="nav-item"><a class="nav-link" href="https://psjn-lib.vercel.app/">E-Library</a></li>
   <li class="nav-item"><a class="nav-link" href="history.html">History</a></li>
   <li class="nav-item"><a class="nav-link" href="staff.html">Staff</a></li>
+<!---  <li class="nav-item"><a class="nav-link" href="laudato.html">Laudato Si</a></li>--->
 </ul>
         <hr>
       </div>
@@ -1263,7 +1309,9 @@ footer a:hover { color: #fff; }
   </section>
 
   <!-- Values Bar -->
-  <div class="motto-bar">Santé-Science-Saintéte</div>
+  <div class="motto-bar">
+    <span class="noel-icon">🎄</span> Santé-Science-Saintéte<span class="noel-icon">🎄</span> 
+  </div>
 
   <!-- Footer -->
 <footer class="bg-dark text-light pt-5 position-relative">
@@ -1538,6 +1586,7 @@ if (offcanvasEl && bsOffcanvas) {
 }
 })();
 
+
 </script>
 <!-- Translator -->
 <div class="gtranslate_wrapper"></div>
@@ -1555,7 +1604,21 @@ window.gtranslateSettings = {
   flag_style: "3d"
 };
 </script>
-
+<script>
+// Creates falling snowflakes across the whole page
+(function () {
+  for (let i = 0; i < 40; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'snowflake';
+    flake.textContent = '❄';
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.fontSize = (8 + Math.random() * 14) + 'px';
+    flake.style.animationDuration = (8 + Math.random() * 10) + 's';
+    flake.style.animationDelay = -(Math.random() * 15) + 's';   // starts mid-fall
+    document.body.appendChild(flake);
+  }
+})();
+</script>
 <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script></body>
